@@ -1,0 +1,37 @@
+import requests
+import pandas as pd
+from pathlib import Path
+import time
+BASE_DIR = Path(__file__).resolve().parent.parent
+RAW_DIR = BASE_DIR / "data"/ "raw"
+RAW_DIR.mkdir(parents=True, exist_ok = True)
+schemes = {
+    "SBI_Bluechip" : 119551,
+    "ICICI_Bluechip" : 120503,
+    "Nippon_Large_Cap" : 118632,
+    "Axis_Bluechip" : 119092,
+    "Kotak_Bluechip" : 120841
+}
+for fund_name, scheme_code in schemes.items():
+    url = f"https://api.mfapi.in/mf/{scheme_code}"
+    try:
+        response = requests.get(url, timeout = 30)
+        response.raise_for_status()
+        result = response.json()
+        if result.get("status") != "SUCCESS":
+            print(f"API failed for {fund_name}")
+            continue
+        df = pd.DataFrame(result.get("data",[]))
+        if df.empty:
+            print(f"No records found for {fund_name}")
+            continue
+        df["nav"] = pd.to_numeric(
+            df["nav"], errors = "coerce"
+        )
+        output_file = RAW_DIR / f"{fund_name}.csv"
+        df.to_csv(output_file, index = False)
+        print(f"{fund_name}: {len(df)} records saved")
+    except Exception as e:
+        print(f"Error for {fund_name}: {e}")
+    time.sleep(1)
+    print("\nAll scheme downloads completed.")
