@@ -1,0 +1,136 @@
+=========================================================
+       BLUESTOCK MUTUAL FUND ANALYTICS PROJECT
+                DATA QUALITY AUDIT REPORT
+=========================================================
+
+1. DATASET SOURCE
+---------------------------------------------------------
+Dataset Provider: Bluestock
+Dataset Type: Project-provided CSV dataset
+Total Raw CSV Files: 11
+
+No separate README, source documentation or data
+dictionary was provided with the dataset.
+
+2. DATA VALIDATION
+---------------------------------------------------------
+The following raw CSV files were examined:
+
+1. aum_history.csv
+2. category_net_inflow.csv
+3. folio_trends.csv
+4. fund_holdings.csv
+5. fund_master.csv
+6. fund_performance.csv
+7. hdfc_top100_nav.csv
+8. investor_transactions.csv
+9. nav_history.csv
+10. nifty50_index_history.csv
+11. sip_monthly_trends.csv
+
+Data validation and cleaning were performed.
+An embedded repeated header row was identified and
+removed from the processed fund_master.csv.
+
+3. NAV DATA QUALITY
+---------------------------------------------------------
+NAV History:
+- Total records: 46,000
+- Unique fund codes: 40
+- Records per fund: 1,150
+- Date range: 2022-01-03 to 2026-05-29
+
+Raw versus processed NAV comparison:
+- Raw records: 46,000
+- Processed records: 46,000
+- Matched records: 46,000
+- Different NAV values: 0
+
+This confirms that the cleaning process did not
+change the original NAV values.
+
+4. REGULAR AND DIRECT PLAN CONSISTENCY
+---------------------------------------------------------
+Seven Regular/Direct fund pairs were examined.
+
+Observed daily return correlations:
+
+Axis Bluechip: -0.0032
+HDFC Mid-Cap: -0.0119
+HDFC Top 100: 0.0471
+ICICI Pru Bluechip: -0.0138
+Nippon India Large Cap: 0.0004
+SBI Bluechip: -0.0068
+SBI Small Cap: 0.0182
+
+These correlations are unexpectedly close to zero
+for plans representing the same underlying schemes.
+
+This indicates a potential inconsistency in the
+provided NAV time series or its construction.
+
+5. FUND PERFORMANCE CROSS-CHECK
+---------------------------------------------------------
+NAV-derived three-year CAGR was compared with the
+three-year return field in fund_performance.csv.
+
+Large differences were observed for several funds.
+
+Examples:
+- SBI Small Cap Regular:
+  NAV-derived CAGR: 26.66%
+  Listed 3-year return: 23.39%
+
+- SBI Small Cap Direct:
+  NAV-derived CAGR: -1.34%
+  Listed 3-year return: 23.14%
+
+- Axis Small Cap Regular:
+  NAV-derived CAGR: -11.70%
+  Listed 3-year return: 20.98%
+
+The definition and calculation methodology of the
+provided three-year return field are undocumented.
+Therefore, these differences require further
+source verification.
+
+6. BENCHMARK DATA LIMITATIONS
+---------------------------------------------------------
+Seven benchmark index series were found.
+
+Some cumulative benchmark returns and fund returns
+show unusual differences.
+
+The benchmark index values and their source
+methodology have not been independently verified.
+
+7. PROJECT HANDLING AND LIMITATIONS
+---------------------------------------------------------
+- Original raw CSV files are preserved.
+- Data cleaning is performed on processed copies.
+- SQLite database is used for structured analysis.
+- SQL queries are used for descriptive analytics.
+- Financial metrics are calculated from available NAV
+  and benchmark observations.
+- Suspicious NAV and benchmark series are not treated
+  as independently verified market performance.
+
+IMPORTANT:
+The dataset is provided by Bluestock for the project.
+Its financial accuracy has not been independently
+confirmed. Calculated returns should not be interpreted
+as verified real-world investment performance.
+
+8. CONCLUSION
+---------------------------------------------------------
+The dataset is suitable for demonstrating data
+cleaning, database management, SQL analysis and
+financial analytics workflows.
+
+However, potential inconsistencies in NAV series,
+Regular/Direct plan correlations and benchmark
+comparisons must be disclosed in the final project.
+
+=========================================================
+                    END OF REPORT
+=========================================================
